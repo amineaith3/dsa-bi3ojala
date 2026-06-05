@@ -1,0 +1,240 @@
+{
+    "notes": [
+        {
+            "topic": "Algorithm Analysis",
+            "definitions": [
+                "Big O (O): Upper bound on time complexity.",
+                "Big Omega (\u03a9): Lower bound.",
+                "Big Theta (\u0398): Tight bound (both upper and lower).",
+                "Time Complexity: How runtime scales with input size.",
+                "Space Complexity: How memory usage scales with input size."
+            ],
+            "important": [
+                "Always drop constants and lower-order terms when determining Big O.",
+                "O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n) < O(n!)"
+            ],
+            "formulas": [
+                "If f(n) = 3n^2 + 2n + 1, then f(n) \u2208 O(n^2)"
+            ],
+            "traps": [
+                "Confusing worst-case time with average-case time. Always clarify which bound is requested."
+            ]
+        },
+        {
+            "topic": "Arrays & Linked Lists",
+            "definitions": [
+                "Array: Contiguous block of memory.",
+                "Linked List: Nodes connected by pointers, non-contiguous memory."
+            ],
+            "important": [
+                "Array gives O(1) access but O(n) insertion/deletion.",
+                "Linked List gives O(1) insertion/deletion (if pointer is known) but O(n) access."
+            ],
+            "traps": [
+                "Forgetting null pointer checks in Linked Lists."
+            ]
+        },
+        {
+            "topic": "Stacks & Queues",
+            "definitions": [
+                "Stack: LIFO (Last In First Out). Think of a stack of plates.",
+                "Queue: FIFO (First In First Out). Think of a line at a store."
+            ],
+            "important": [
+                "Stack operations: push(), pop(), peek().",
+                "Queue operations: enqueue(), dequeue(), front()."
+            ],
+            "traps": [
+                "Stack Overflow when implementing via recursion.",
+                "Using wrong structure for Breadth-First (needs Queue) vs Depth-First (needs Stack)."
+            ]
+        },
+        {
+            "topic": "Hash Tables",
+            "definitions": [
+                "Hash Function: Maps a key to an integer index.",
+                "Collision: When two keys map to the same index."
+            ],
+            "important": [
+                "Average case O(1) for search/insert/delete.",
+                "Collision handling: Chaining (Linked Lists) or Open Addressing (Probing)."
+            ],
+            "traps": [
+                "Assuming Hash Tables are always O(1) - worst case is O(n) if all elements collide."
+            ]
+        },
+        {
+            "topic": "Trees & BSTs",
+            "definitions": [
+                "Binary Tree: Each node has at most 2 children.",
+                "BST: Left child < Root < Right child."
+            ],
+            "important": [
+                "Traversals: In-order, Pre-order, Post-order.",
+                "In-order traversal of BST gives sorted elements."
+            ],
+            "formulas": [
+                "Max nodes at level L: 2^L",
+                "Height of complete tree: floor(log2(n))"
+            ],
+            "traps": [
+                "Assuming a BST is balanced. A skewed BST has O(n) search time."
+            ]
+        },
+        {
+            "topic": "Graph Theory",
+            "definitions": [
+                "Graph: Vertices (nodes) connected by Edges.",
+                "Directed vs Undirected: Edges have direction or not.",
+                "Weighted: Edges have a cost."
+            ],
+            "important": [
+                "Representations: Adjacency Matrix (dense graphs) vs Adjacency List (sparse graphs)."
+            ],
+            "traps": [
+                "Forgetting to maintain a 'visited' set during traversal, leading to infinite loops."
+            ]
+        },
+        {
+            "topic": "Sorting Algorithms",
+            "definitions": [
+                "Stable Sort: Maintains relative order of equal elements."
+            ],
+            "important": [
+                "Quick Sort: O(n log n) average, O(n^2) worst. Unstable.",
+                "Merge Sort: O(n log n) always. Stable. Takes O(n) space."
+            ],
+            "traps": [
+                "Choosing Bubble sort for large datasets."
+            ]
+        }
+    ],
+    "cheatSheet": [
+        {
+            "name": "Array Access",
+            "avgTime": "O(1)",
+            "avgTimeClass": "o1",
+            "worstTime": "O(1)",
+            "worstTimeClass": "o1",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Array Insert",
+            "avgTime": "O(n)",
+            "avgTimeClass": "on",
+            "worstTime": "O(n)",
+            "worstTimeClass": "on",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Linked List Search",
+            "avgTime": "O(n)",
+            "avgTimeClass": "on",
+            "worstTime": "O(n)",
+            "worstTimeClass": "on",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Linked List Insert (at known node)",
+            "avgTime": "O(1)",
+            "avgTimeClass": "o1",
+            "worstTime": "O(1)",
+            "worstTimeClass": "o1",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Stack Push/Pop",
+            "avgTime": "O(1)",
+            "avgTimeClass": "o1",
+            "worstTime": "O(1)",
+            "worstTimeClass": "o1",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Queue Enqueue/Dequeue",
+            "avgTime": "O(1)",
+            "avgTimeClass": "o1",
+            "worstTime": "O(1)",
+            "worstTimeClass": "o1",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Hash Table Search",
+            "avgTime": "O(1)",
+            "avgTimeClass": "o1",
+            "worstTime": "O(n)",
+            "worstTimeClass": "on",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "BST Search",
+            "avgTime": "O(log n)",
+            "avgTimeClass": "ologn",
+            "worstTime": "O(n)",
+            "worstTimeClass": "on",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "AVL Tree Search",
+            "avgTime": "O(log n)",
+            "avgTimeClass": "ologn",
+            "worstTime": "O(log n)",
+            "worstTimeClass": "ologn",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Heap Insert/Extract Max",
+            "avgTime": "O(log n)",
+            "avgTimeClass": "ologn",
+            "worstTime": "O(log n)",
+            "worstTimeClass": "ologn",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Merge Sort",
+            "avgTime": "O(n log n)",
+            "avgTimeClass": "onlogn",
+            "worstTime": "O(n log n)",
+            "worstTimeClass": "onlogn",
+            "space": "O(n)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Quick Sort",
+            "avgTime": "O(n log n)",
+            "avgTimeClass": "onlogn",
+            "worstTime": "O(n^2)",
+            "worstTimeClass": "on2",
+            "space": "O(log n)",
+            "spaceClass": "ologn"
+        },
+        {
+            "name": "BFS / DFS",
+            "avgTime": "O(V+E)",
+            "avgTimeClass": "on",
+            "worstTime": "O(V+E)",
+            "worstTimeClass": "on",
+            "space": "O(V)",
+            "spaceClass": "on"
+        },
+        {
+            "name": "Dijkstra's (Min-Heap)",
+            "avgTime": "O((V+E)log V)",
+            "avgTimeClass": "onlogn",
+            "worstTime": "O((V+E)log V)",
+            "worstTimeClass": "onlogn",
+            "space": "O(V)",
+            "spaceClass": "on"
+        }
+    ]
+}
